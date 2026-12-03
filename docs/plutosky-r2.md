@@ -28,6 +28,14 @@ switch. That is gone from here; the R2 repository carries it on.
 `iio_attr -C -u ip:192.168.2.1 fw_version` prints the version on the vendor's
 firmware.
 
+!!! warning "Using an R1 together with an R2? Check the R2's reference clock"
+    An R2 with nothing on `10M_IN` disturbs its own 40 MHz reference unless
+    its FPGA design has the R2 repository's patch `0025` (2026-12-03, not in a
+    release up to v0.3). Seen from an R1, the R2's carrier then wanders by
+    about half a ppm, 1.3 kHz rms at 2.4 GHz, and coherent modulation between
+    the two boards fails. The R1 is not affected. The measurements and the fix:
+    [the R2's reference clock](https://matsvandamme.github.io/plutosky-r2-fpga-devkit/reference-clock/).
+
 With an R1 image on an R2 the kernel log shows three failures:
 
 ```text
